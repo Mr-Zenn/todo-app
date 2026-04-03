@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="card">
+    <div class="card-header">
+      <h1>My Tasks</h1>
+      <div class="header-actions">
+        <button id="resetBtn"  title="Reset all tasks">↺</button>
+        <button id="historyBtn" title="View history">🕓</button>
+        <button id="themeToggle" title="Toggle dark mode">🌙</button>
+      </div>
+    </div>
+
+    <!-- History Modal -->
+    <div id="historyOverlay" class="overlay hidden">
+      <div class="modal">
+        <div class="modal-header">
+          <span class="modal-title">Task History</span>
+          <button id="closeHistory" class="close-btn">✕</button>
+        </div>
+        <ul id="historyList"></ul>
+        <p id="historyEmpty" class="empty-msg" style="display:none">No history yet.</p>
+        <div class="modal-footer">
+          <button id="selectAllBtn"  class="ghost-btn">Select All</button>
+          <button id="clearSelected" class="danger-btn">Clear Selected</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-row">
+      <input type="text" id="taskInput" placeholder="Add a new task..." />
+      <button id="addBtn">Add</button>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="pending">Pending</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+    </div>
+
+    <ul id="taskList"></ul>
+
+    <p id="emptyMsg" class="empty-msg">No tasks yet. Add one above 👆</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
